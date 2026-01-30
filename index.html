@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Vape Store</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:#0c0c0c;color:#fff}
+header{background:#111;padding:20px;display:flex;justify-content:space-between;align-items:center}
+header h1{color:#00ffcc}
+header button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px;
+ padding:20px;
+}
+.card{
+ background:#151515;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 0 10px #000;
+}
+.card img{
+ width:100%;
+ height:200px;
+ object-fit:cover;
+}
+.card .info{padding:15px}
+.card h3{font-size:16px;color:#00ffcc}
+.card p{margin:6px 0}
+.rating{color:gold}
+.card button{
+ margin-top:10px;
+ width:100%;
+ padding:8px;
+ border:none;
+ border-radius:6px;
+ background:#00ffcc;
+ cursor:pointer;
+}
+
+.hidden{display:none}
+.cart{padding:20px}
+.buy{
+ display:block;
+ margin:20px auto;
+ padding:15px 40px;
+ font-size:18px;
+ border:none;
+ border-radius:8px;
+ background:limegreen;
+ cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen" style="
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+">
+  <div style="background:#111;padding:30px;border-radius:10px;text-align:center;">
+    <h2 style="color:#00ffcc;margin-bottom:15px;">🔒 Enter Password</h2>
+    <input id="pass" type="password" placeholder="Password"
+      style="padding:10px;width:200px;border:none;border-radius:6px;">
+    <br><br>
+    <button onclick="unlock()" style="
+      padding:10px 30px;
+      background:#00ffcc;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+    ">Unlock</button>
+  </div>
+</div>
+
+<header>
+  <h1>VAPE STORE</h1>
+  <button onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div id="shop" class="products"></div>
+
+<div id="cartPage" class="hidden">
+  <div class="cart" id="cartItems"></div>
+  <button class="buy" onclick="buy()">Buy Now</button>
+</div>
+
+<script>
+/* 🔐 PASSWORD */
+const PASSWORD = "1234";
+
+function unlock(){
+  const input = document.getElementById("pass").value;
+  if(input === PASSWORD){
+    document.getElementById("lockScreen").style.display = "none";
+  } else {
+    alert("Wrong password ❌");
+  }
+}
+
+/* PRODUCTS */
+const products = [
+ { name:"Yuoto Thanos 5000", price:2499, image:"https://static.wixstatic.com/media/2c7f9a_05ebb8e4f073421984207bbf62390b31~mv2.webp", rating:4.5 },
+ { name:"Elfbar Pi 9000 Puffs", price:2699, image:"https://static.wixstatic.com/media/2c7f9a_2a0f1132dfe244ba89efb163f7094e26~mv2.webp", rating:4.8 },
+ { name:"Elfbar Raya D1 13000 Puffs", price:2999, image:"https://static.wixstatic.com/media/2c7f9a_ecefcd9435fe4cdfbe1da6dfec164211~mv2.jpg", rating:4.2 },
+ { name:"Elfbar BC 15000 Puffs", price:3099, image:"https://static.wixstatic.com/media/2c7f9a_6bec29068c544bca973f0e526c31468f~mv2.png", rating:4.7 },
+ { name:"Yuoto Beyonder 7000 Puffs", price:2799, image:"https://static.wixstatic.com/media/2c7f9a_490f65db1bcf4b8b95f22fc784a738b2~mv2.jpg", rating:4.6 },
+ { name:"Yuoto Digi 15000 Puffs", price:3099, image:"https://static.wixstatic.com/media/2c7f9a_1d3475e31de246de874c43f4ab2e29c4~mv2.jpg", rating:4.3 },
+ { name:"Nasty 8500 Puffs", price:2899, image:"https://static.wixstatic.com/media/2c7f9a_7c00d65a2241442d92bb0db8dbd84c3e~mv2.jpg", rating:4.3 },
+];
+
+let cart=[];
+const shop=document.getElementById("shop");
+
+products.forEach((p,i)=>{
+ shop.innerHTML+=`
+ <div class="card">
+  <img src="${p.image}">
+  <div class="info">
+    <h3>${p.name}</h3>
+    <p>₹${p.price}</p>
+    <p class="rating">⭐ ${p.rating}</p>
+    <button onclick="add(${i})">Add to Cart</button>
+  </div>
+ </div>`;
+});
+
+function add(i){
+ cart.push(products[i]);
+ document.getElementById("count").innerText=cart.length;
+ alert("Added to cart");
+}
+
+function openCart(){
+ document.getElementById("shop").classList.add("hidden");
+ document.getElementById("cartPage").classList.remove("hidden");
+ let c=document.getElementById("cartItems");
+ c.innerHTML="";
+ let total=0;
+ cart.forEach(x=>{
+   c.innerHTML+=`<p>${x.name} - ₹${x.price}</p>`;
+   total+=x.price;
+ });
+ c.innerHTML+=`<h3>Total: ₹${total}</h3>`;
+}
+
+function buy(){
+ alert("Order placed successfully 🚀");
+ cart=[];
+ document.getElementById("count").innerText=0;
+ location.reload();
+}
+</script>
+
+</body>
+</html>
